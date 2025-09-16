@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para o meu amor ❤️</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #fce4ec; /* Um rosa claro para o fundo */
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            flex-direction: column;
+        }
+        
+        .container {
+            background-color: #fff;
+            padding: 40px 60px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        h1 {
+            color: #d81b60; /* Cor de texto em tom de rosa mais escuro */
+            font-size: 2.5em;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 50px; /* Espaço maior entre os botões */
+            position: relative;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        #btn-yes {
+            background-color: #4caf50; /* Verde para o sim */
+            color: white;
+        }
+
+        #btn-yes:hover {
+            background-color: #43a047;
+        }
+
+        #btn-no {
+            background-color: #f44336; /* Vermelho para o não */
+            color: white;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: top 0.2s, left 0.2s; /* Animação suave para o botão fugir */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Você me ama?</h1>
+        <div class="buttons">
+            <button id="btn-yes" class="btn">Sim</button>
+            <button id="btn-no" class="btn">Não</button>
+        </div>
+    </div>
+
+    <script>
+        const noButton = document.getElementById('btn-no');
+        const yesButton = document.getElementById('btn-yes');
+        const container = document.querySelector('.container');
+
+        noButton.addEventListener('mouseover', () => {
+            const containerRect = container.getBoundingClientRect();
+            const noBtnRect = noButton.getBoundingClientRect();
+            
+            // Gerar novas posições aleatórias dentro do container
+            let newTop = Math.random() * (containerRect.height - noBtnRect.height);
+            let newLeft = Math.random() * (containerRect.width - noBtnRect.width);
+
+            // Ajustar para que o botão não saia do container
+            newTop = Math.max(0, newTop);
+            newLeft = Math.max(0, newLeft);
+
+            noButton.style.position = 'absolute';
+            noButton.style.top = `${newTop}px`;
+            noButton.style.left = `${newLeft}px`;
+        });
+
+        yesButton.addEventListener('click', () => {
+            alert('Eu também lhe amo meu amor, ainda bem que você escolheu por livre e espontânea vontade ❤️');
+        });
+    </script>
+
+</body>
+</html>
